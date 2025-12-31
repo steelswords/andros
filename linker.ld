@@ -13,26 +13,26 @@ SECTIONS
    * first 8 KiB of the file on a 4-byte alignment.
    * Then, include the .text section.
    */
-  .text BLOCK(64K) : ALIGN(4K)
+  .text : ALIGN(4096)
   {
     *(.multiboot)
     *(.text)
   }
   
   /* Read-only data */
-  .rodata BLOCK(4K) : ALIGN(4K)
+  .rodata : ALIGN(4096)
   {
     *(.rodata)
   }
 
   /* Read-write data (initialized) */
-  .data BLOCK(4K) : ALIGN(4K)
+  .data : ALIGN(4096)
   {
     *(.data)
   }
 
   /* Read-write data (uninitialized) and stack */
-  .bss BLOCK(64K) : ALIGN(4K)
+  .bss : ALIGN(4096)
   {
     *(COMMON)
     *(.bss)
