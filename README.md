@@ -1,6 +1,6 @@
 # AndrOS
 
-My senior design project. A chance to write some OS-level code and learn more about computer/OS architecure.
+My senior design project. A chance to write some OS-level code and learn more about computer/OS architecture.
 
 ## Toolchain
 AndrOS uses a GCC-based cross compiler. Here is a [pre-built one](http://newos.org/toolchains/i686-elf-4.9.1-Linux-x86_64.tar.xz) Alternately, you can build your own of a later version by following the [OSDev Wiki instructions](https://wiki.osdev.org/GCC_Cross-Compiler)
