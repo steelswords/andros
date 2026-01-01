@@ -13,6 +13,7 @@ ISRDIR = src/dev/isrs
 ISO = $(BDIR)/AndrOS.iso
 KNAME = andros.bin
 
+
 #INC = $(SDIRS)
 INC        = $(patsubst src/%.hpp, %.hpp, $(SDIRS)) $(patsubst src/%.h, %.h, $(SDIRS))
 INC_PARAMS = $(foreach d, $(INC), -I$d)
@@ -24,12 +25,12 @@ CPPFLAGS = $(FLAGS) -fno-rtti -std=c++11
 FLAGS_ISR = -Wall
 
 #CROSS_COMPILER_DIR = "/opt/cross/bin"
-CROSS_COMPILER_DIR = "/home/tristan/opt/cross/bin"
+#CROSS_COMPILER_DIR = "/home/tristan/opt/cross/bin"
 
-AS  = $(CROSS_COMPILER_DIR)/i686-elf-as 
-CC  = $(CROSS_COMPILER_DIR)/i686-elf-gcc -std=c99 $(FLAGS) $(INC_PARAMS)
-CPP = $(CROSS_COMPILER_DIR)/i686-elf-g++ $(CPPFLAGS) $(DEPFLAGS) $(INC_PARAMS)
-CPPL= $(CROSS_COMPILER_DIR)/i686-elf-g++ $(FLAGS)
+AS  = as 
+CC  = gcc -std=c99 $(FLAGS) $(INC_PARAMS)
+CPP = g++ $(CPPFLAGS) $(DEPFLAGS) $(INC_PARAMS)
+CPPL= g++ $(FLAGS)
 POSTCPPC   = @mv -f $(DDIR)/$*.Td $(DDIR)/$*.d && touch $@
 
 # Default make target: set up the environment, build the kernel, and launch VM

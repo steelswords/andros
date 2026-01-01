@@ -22,15 +22,15 @@ sendEOIToPIC:
   
 .global modifyScancode
 modifyScancode:
-  mov keyboardScancode, %eax
-  add $1, %eax
-  mov %eax, keyboardScancode
+  mov keyboardScancode, %rax
+  add $1, %rax
+  mov %rax, keyboardScancode
   ret
 
 .global keyboardISR
 keyboardISR:
-  push %eax
-  xor %eax, %eax
+  push %rax
+  xor %rax, %rax
   in $0x60, %al # Read info from the keyboard
   mov %al, keyboardScancode
   # call modifyScancode

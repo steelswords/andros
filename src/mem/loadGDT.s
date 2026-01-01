@@ -8,12 +8,13 @@ gdtr:
 
 _loadGDT:
   cli
-  movl 4(%esp), %eax
-  lgdt (%eax)
-  ljmp $0x08, $loadSegmentRegisters
+  mov 8(%rsp), %rax
+  lgdt (%rax)
+  #jmp $0x08, $loadSegmentRegisters
+  #jmp $loadSegmentRegisters
 
 loadSegmentRegisters:
-  mov $0x10, %eax
+  mov $0x10, %rax
   mov %ax, %ds
   mov %ax, %es
   mov %ax, %fs

@@ -5,6 +5,5 @@
 
 getEFlags:
   pushf
-  pop %eax
+  pop %rax
   ret
-

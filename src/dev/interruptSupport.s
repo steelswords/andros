@@ -7,10 +7,10 @@ interruptReturnValue:
 .section .text
 .global defaultISR
 defaultISR:
-  push %eax
-  mov $222, %eax
-  mov %eax, interruptReturnValue
-  pop %eax
+  push %rax
+  mov $222, %rax
+  mov %rax, interruptReturnValue
+  pop %rax
   iret
   
   
@@ -24,11 +24,12 @@ testInterrupts:
 .global enableInterruptFlag
 enableInterruptFlag:
   sti
+  # Um.... Why am I returning here?
   ret
   pushf
-  xor %eax, %eax
-  pop %eax
-  or %eax, RFLAGS_IF_BIT
-  push %eax
+  xor %rax, %rax
+  pop %rax
+  or %rax, RFLAGS_IF_BIT
+  push %rax
   popf
   ret

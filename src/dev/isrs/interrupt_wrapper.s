@@ -13,11 +13,11 @@ addTwo:
 .global keyboardISR_wrapper
 keyboardISR_wrapper:
   iret
-  pusha
+  pushad
   /* SysV ABI requires DF to be clear on function entry */
   cld
   call keyboardHandler
-  popa
+  popad
   iret
 
 .global timerISR_wrapper

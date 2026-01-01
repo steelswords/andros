@@ -7,16 +7,16 @@ isrReturnValue:
 
 .global defaultInterruptServiceRoutine
 defaultInterruptServiceRoutine:
-  mov $3, %eax
-  mov %eax, isrReturnValue
+  mov $3, %rax
+  mov %rax, isrReturnValue
   ret
 
 
 .global  isr_wrapper
 isr_wrapper:
-  pushal
+  push %rax
   cld
   call defaultInterruptServiceRoutine
-  popal
+  pop %rax
   iret
 
